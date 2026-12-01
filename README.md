@@ -182,7 +182,7 @@ request of each limited endpoint (`ip-location`, `proxy-check`, `smtp-validator`
 ## AI coding agents
 
 [`AGENT_IPLOCATIONNET.md`](AGENT_IPLOCATIONNET.md) is an integration guide for coding agents. It ships in
-the dist package, so a consuming project can import it from its `CLAUDE.md`:
+the dist package, so a consuming project can import it from its `AGENTS.md`:
 
 ```markdown
 @vendor/snipershady/iplocationnet/AGENT_IPLOCATIONNET.md
