@@ -1,0 +1,29 @@
+{
+    "ip": "139.59.51.139",
+    "ip_version": "4",
+    "result": "1",
+    "proxy": {
+        "ip": "139.59.51.139",
+        "port": 80,
+        "type": "https",
+        "uptime": "99.20"
+    },
+    "proxy_details": {
+        "provider": "Example VPN",
+        "fraud_score": "68",
+        "proxy_type": "VPN",
+        "last_seen_days": "1",
+        "threat": "",
+        "is_proxy": true,
+        "is_vpn": true,
+        "is_tor": false
+    },
+    "provider": "Example VPN",
+    "fraud_score": "68",
+    "proxy_type": "VPN",
+    "is_proxy": true,
+    "is_vpn": true,
+    "is_tor": false,
+    "response_code": "200",
+    "response_message": "OK"
+}

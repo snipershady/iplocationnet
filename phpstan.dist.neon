@@ -1,0 +1,39 @@
+includes:
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-phpunit/rules.neon
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+    - phar://vendor/phpstan/phpstan/phpstan.phar/conf/bleedingEdge.neon
+
+parameters:
+    level: max
+    # Versione minima supportata 8.4; segnala anche deprecazioni/rimozioni fino a 8.5.
+    phpVersion:
+        min: 80400
+        max: 80599
+    paths:
+        - src
+        - tests
+        - tools
+        - rector.php
+        - .php-cs-fixer.dist.php
+    tmpDir: build/phpstan
+    treatPhpDocTypesAsCertain: false
+    checkMissingCallableSignature: true
+    checkUninitializedProperties: true
+    checkBenevolentUnionTypes: true
+    checkImplicitMixed: true
+    checkExplicitMixed: true
+    checkMissingOverrideMethodAttribute: true
+    checkTooWideReturnTypesInProtectedAndPublicMethods: true
+    reportAnyTypeWideningInVarTag: true
+    reportUnmatchedIgnoredErrors: true
+    reportPossiblyNonexistentGeneralArrayOffset: true
+    reportPossiblyNonexistentConstantArrayOffset: true
+    reportWrongPhpDocTypeInVarTag: true
+    polluteScopeWithLoopInitialAssignments: false
+    rememberPossiblyImpureFunctionValues: false
+    exceptions:
+        check:
+            missingCheckedExceptionInThrows: false
+            tooWideThrowType: true

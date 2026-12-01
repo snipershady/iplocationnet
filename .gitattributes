@@ -1,0 +1,44 @@
+# -----------------------------------------------------------------------------
+# Text normalization
+# -----------------------------------------------------------------------------
+# Normalize every text file to LF in the repository and on checkout, so the
+# codebase stays byte-identical across Linux / macOS / Windows and CI.
+* text=auto eol=lf
+
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.phar binary
+
+# -----------------------------------------------------------------------------
+# GitHub Linguist
+# -----------------------------------------------------------------------------
+/tests/Fixtures/** linguist-vendored
+composer.lock      linguist-generated -diff
+
+# -----------------------------------------------------------------------------
+# Dist package (composer require --prefer-dist, composer archive,
+# GitHub/Packagist zipballs)
+# -----------------------------------------------------------------------------
+# Whitelist: everything at the top level is excluded, then only what a project
+# integrating the library needs is re-included. New development files are
+# excluded automatically without touching this file.
+#
+# Keep exactly one attribute per line ("<pattern> export-ignore"): Composer's
+# own archiver ignores lines with more than one attribute.
+/*                        export-ignore
+/.*                       export-ignore
+
+# Runtime code
+/src                      -export-ignore
+/composer.json            -export-ignore
+
+# Legal and documentation shipped to consumers
+/LICENSE                  -export-ignore
+/README.md                -export-ignore
+/CHANGELOG.md             -export-ignore
+# Importable from a consuming project's CLAUDE.md:
+#   @vendor/snipershady/iplocationnet/AGENT_IPLOCATIONNET.md
+/AGENT_IPLOCATIONNET.md   -export-ignore

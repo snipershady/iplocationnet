@@ -1,0 +1,89 @@
+{
+    "name": "snipershady/iplocationnet",
+    "description": "Typed, dependency-light PHP client for the IPLocation.net API v2 (IP geolocation, country lookup, public IP, MAC vendor lookup, proxy check, proxy list, SMTP validation)",
+    "keywords": ["iplocation", "iplocation.net", "geolocation", "ip", "proxy", "vpn", "mac-lookup", "smtp-validator", "api-client"],
+    "homepage": "https://github.com/snipershady/iplocationnet",
+    "type": "library",
+    "license": "GPL-2.0-or-later",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "authors": [
+        {
+            "name": "Stefano Perrini",
+            "email": "perrini.stefano@gmail.com",
+            "homepage": "https://www.spinfo.it"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "IpLocationNet\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "IpLocationNet\\Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "php": ">=8.4",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.1"
+    },
+    "suggest": {
+        "nyholm/psr7": "PSR-17 factories to use the PSR-18 transport (Psr18HttpClient)",
+        "symfony/http-client": "PSR-18 client to use instead of the bundled cURL transport",
+        "guzzlehttp/guzzle": "PSR-18 client to use instead of the bundled cURL transport"
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.4.0"
+        }
+    },
+    "scripts": {
+        "rector:fix": "@php vendor/bin/rector process --ansi",
+        "rector:check": "@php vendor/bin/rector process --dry-run --ansi",
+        "cs:fix": "@php vendor/bin/php-cs-fixer fix --ansi",
+        "cs:check": "@php vendor/bin/php-cs-fixer check --diff --ansi",
+        "stan": "@php vendor/bin/phpstan analyse --memory-limit=1G --ansi",
+        "test": "@php vendor/bin/phpunit --testsuite unit,integration",
+        "test:coverage": [
+            "Composer\\Config::disableProcessTimeout",
+            "@putenv XDEBUG_MODE=coverage",
+            "@php vendor/bin/phpunit --testsuite unit,integration --coverage-clover build/clover.xml --coverage-text",
+            "@php tools/check-coverage.php build/clover.xml"
+        ],
+        "test:live": "@php vendor/bin/phpunit --testsuite live",
+        "qa:validate": [
+            "@composer validate --strict",
+            "@composer audit"
+        ],
+        "qa:fix": [
+            "@rector:fix",
+            "@cs:fix"
+        ],
+        "qa": [
+            "Composer\\Config::disableProcessTimeout",
+            "@qa:validate",
+            "@rector:check",
+            "@cs:check",
+            "@stan",
+            "@test:coverage"
+        ]
+    },
+    "scripts-descriptions": {
+        "test:live": "Calls the real api.iplocation.net service (consumes daily quota). Requires IPLOCATIONNET_API_KEY in .env.local"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "nyholm/psr7": "^1.8",
+        "phpstan/phpstan": "^2.3",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpunit/phpunit": "^12.5",
+        "rector/rector": "^2.9"
+    }
+}

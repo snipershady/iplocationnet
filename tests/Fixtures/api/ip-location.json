@@ -1,0 +1,19 @@
+{
+    "ip": "8.8.8.8",
+    "ip_number": "",
+    "ip_version": "4",
+    "country_name": "United States of America",
+    "country_code2": "US",
+    "isp": "Google LLC",
+    "city_name": "Mountain View",
+    "region_name": "California",
+    "latitude": "37.4056",
+    "longitude": "-122.0775",
+    "time_zone": "-08:00",
+    "asn": "15169",
+    "as_name": "Google LLC",
+    "network_type": "DCH",
+    "network_type_label": "(DCH) - Data Center",
+    "response_code": "200",
+    "response_message": "OK"
+}

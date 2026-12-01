@@ -1,0 +1,9 @@
+{
+    "valid": 1,
+    "mx_records": {
+        "mail2.example.com": 20,
+        "mail.example.com": 10
+    },
+    "response_code": "200",
+    "response_message": "OK"
+}
